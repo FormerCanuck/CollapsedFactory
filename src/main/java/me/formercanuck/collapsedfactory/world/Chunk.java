@@ -26,7 +26,7 @@ public class Chunk {
     }
 
     public void setBlock(int x, int y, int z, byte blockID) {
-        int index = x + (z * World.CHUNK_SIZE) + (y * World.CHUNK_SIZE * World.CHUNK_SIZE);
+        int index = x + (z * World.CHUNK_SIZE) + (y * World.CHUNK_HEIGHT * World.CHUNK_SIZE);
         blocks[index] = blockID;
     }
 
