@@ -1,5 +1,6 @@
 package me.formercanuck.collapsedfactory;
 
+import me.formercanuck.collapsedfactory.world.World;
 import me.formercanuck.collapsedfactory.world.position.Direction;
 import me.formercanuck.engine.ILogic;
 import me.formercanuck.engine.ObjectLoader;
@@ -19,11 +20,15 @@ public class CollapsedFactory implements ILogic {
     private final ObjectLoader loader;
     private final WindowManager window;
 
+    private World world;
+
     public CollapsedFactory(WindowManager window) {
         this.renderer = new RenderManager(window);
         this.window = window;
 
         this.loader = new ObjectLoader();
+
+        world = new World();
     }
 
     @Override
@@ -46,7 +51,8 @@ public class CollapsedFactory implements ILogic {
     @Override
     public void render() {
         window.setClearColor(color);
-        renderer.render();
+//        renderer.render();
+        world.render(renderer);
     }
 
     @Override

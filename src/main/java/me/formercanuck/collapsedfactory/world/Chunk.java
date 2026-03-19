@@ -1,5 +1,6 @@
 package me.formercanuck.collapsedfactory.world;
 
+import me.formercanuck.engine.render.RenderManager;
 import me.formercanuck.engine.utils.Log;
 import me.formercanuck.collapsedfactory.world.position.BlockPos;
 import me.formercanuck.collapsedfactory.world.position.Direction;
@@ -67,5 +68,9 @@ public class Chunk {
                     Log.WORLD.info("Block has neighbor SOUTH: {}", hasNeighbor(new BlockPos(x, y, z), Direction.SOUTH));
                     Log.WORLD.info("---===   END BLOCK   ===---");
                 }
+    }
+
+    public void render(RenderManager renderManager) {
+        renderManager.render(this.mesh);
     }
 }
