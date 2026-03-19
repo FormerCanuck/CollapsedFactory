@@ -5,12 +5,24 @@ import org.joml.Vector3f;
 
 public class TransformComponent {
 
-    public final Vector3f position = new Vector3f();
-    public final Vector3f rotation = new Vector3f();
-    public final Vector3f scale = new Vector3f(1, 1, 1);
+    public final Vector3f position;
+    public final Vector3f rotation;
+    public final Vector3f scale;
 
     private final Matrix4f transformMatrix = new Matrix4f();
     private boolean dirty = true;
+
+    public TransformComponent() {
+        this.position = new Vector3f();
+        this.rotation = new Vector3f();
+        this.scale = new Vector3f(1, 1, 1);
+    }
+
+    public TransformComponent(Vector3f position, Vector3f rotation) {
+        this.position = position;
+        this.rotation = rotation;
+        this.scale = new Vector3f(1, 1, 1);
+    }
 
     public void translate(Vector3f offset) {
         position.add(offset);

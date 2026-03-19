@@ -11,7 +11,13 @@ public class BlockRegistry {
     private final Map<BlockType, Byte> blockToId = new HashMap<>();
     private byte nextId = 1; // start at 1; 0 = air
 
-    private BlockRegistry() {}
+    public BlockType grass = new BlockType(0, 1, 2);
+    public BlockType stone = new BlockType(3);
+    public BlockType sand = new BlockType(4);
+
+    private BlockRegistry() {
+        registerBlock(grass);
+    }
 
     public static BlockRegistry get() {
         return INSTANCE;

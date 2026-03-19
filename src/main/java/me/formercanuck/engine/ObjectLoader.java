@@ -110,7 +110,7 @@ public class ObjectLoader {
 //        GL15.glBindBuffer(GL15.GL_ARRAY_BUFFER, 0);
 //    }
 
-    private void bindIndicesBuffer(int[] indices) {
+    public void bindIndicesBuffer(int[] indices) {
         int vbo = GL15.glGenBuffers();
         vbos.add(vbo);
 
